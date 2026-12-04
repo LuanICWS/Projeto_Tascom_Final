@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Categoria } from '../../categorias/entities/categoria.entity';
+import { ApiProperty } from '@nestjs/swagger';
 
 @Entity('gastos')
 export class Gasto {
@@ -21,6 +22,7 @@ export class Gasto {
   @Column({ length: 10 })
   data: string;
 
+  @ApiProperty({ type: () => Categoria, required: false })
   @ManyToOne(() => Categoria, (categoria) => categoria.gastos, {
     nullable: true,
     onDelete: 'SET NULL',
